@@ -13,6 +13,7 @@ interface LeadFormProps {
   source?: "SEO" | "ADS";
   className?: string;
   onSuccess?: () => void;
+  variant?: "default" | "dark" | "minimal";
 }
 
 export function LeadForm({
@@ -21,7 +22,10 @@ export function LeadForm({
   source = "SEO",
   className = "",
   onSuccess,
+  variant = "default",
 }: LeadFormProps) {
+  const isDark = variant === "dark";
+  const isMinimal = variant === "minimal";
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
 
@@ -93,18 +97,28 @@ export function LeadForm({
   };
 
   if (submitStatus === "success") {
+    const successBg = isDark
+      ? "bg-green-900/30 border border-green-500/30"
+      : isMinimal
+        ? "bg-gray-800 border border-gray-700"
+        : "bg-green-50";
+    const successTitle = isDark || isMinimal ? "text-green-400" : "text-green-800";
+    const successText = isDark || isMinimal ? "text-gray-300" : "text-green-700";
+
     return (
-      <div className={`rounded-lg bg-green-50 p-6 text-center ${className}`}>
+      <div className={`rounded-lg p-6 text-center ${successBg} ${className}`}>
         <div className="mb-2 text-2xl">✅</div>
-        <h3 className="mb-2 text-lg font-semibold text-green-800">
+        <h3 className={`mb-2 text-lg font-semibold ${successTitle}`}>
           Đăng ký thành công!
         </h3>
-        <p className="text-sm text-green-700">
+        <p className={`text-sm ${successText}`}>
           Chuyên viên tư vấn sẽ liên hệ với bạn trong thời gian sớm nhất.
         </p>
       </div>
     );
   }
+
+  const inputVariant = isDark ? "dark" : isMinimal ? "minimal" : "default";
 
   return (
     <form
@@ -117,6 +131,7 @@ export function LeadForm({
         label="Họ và tên *"
         placeholder="Nhập họ và tên"
         error={errors.name?.message}
+        variant={inputVariant}
       />
 
       <Input
@@ -126,6 +141,7 @@ export function LeadForm({
         label="Số điện thoại *"
         placeholder="0909 123 456"
         error={errors.phone?.message}
+        variant={inputVariant}
       />
 
       <Input
@@ -135,36 +151,11 @@ export function LeadForm({
         label="Email"
         placeholder="email@example.com"
         error={errors.email?.message}
+        variant={inputVariant}
       />
 
-      {!projectSlug && (
-        <div className="w-full">
-          <label
-            htmlFor="project"
-            className="mb-1.5 block text-sm font-medium text-foreground"
-          >
-            Dự án quan tâm *
-          </label>
-          <select
-            {...register("project")}
-            id="project"
-            className="w-full rounded-lg border border-border bg-white px-4 py-3 text-base transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-          >
-            <option value="">Chọn dự án</option>
-            <option value="chung-cu-abc">Chung cư ABC</option>
-            <option value="the-sun-avenue">The Sun Avenue</option>
-            <option value="vinhomes-grand-park">Vinhomes Grand Park</option>
-            <option value="other">Dự án khác</option>
-          </select>
-          {errors.project && (
-            <p className="mt-1 text-sm text-red-500">{errors.project.message}</p>
-          )}
-        </div>
-      )}
-
-      {projectSlug && (
-        <input type="hidden" {...register("project")} value={projectSlug} />
-      )}
+      {/* Hidden field for project - auto-filled from props */}
+      <input type="hidden" {...register("project")} />
 
       {submitStatus === "error" && (
         <p className="text-sm text-red-500">

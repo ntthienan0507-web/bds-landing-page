@@ -19,3 +19,14 @@ export const leadFormSchema = z.object({
 });
 
 export type LeadFormData = z.infer<typeof leadFormSchema>;
+
+// Extended form with additional fields for detailed leads
+export const extendedLeadFormSchema = leadFormSchema.extend({
+  zone: z.string().optional().or(z.literal("")),
+  budget: z.string().optional().or(z.literal("")),
+  propertyType: z.string().optional().or(z.literal("")),
+  needsLoan: z.boolean().optional(),
+  purchaseTimeline: z.string().optional().or(z.literal("")),
+});
+
+export type ExtendedLeadFormData = z.infer<typeof extendedLeadFormSchema>;

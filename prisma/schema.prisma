@@ -35,6 +35,14 @@ model Lead {
   utmSource String?    @map("utm_source")
   utmMedium String?    @map("utm_medium")
   utmCampaign String?  @map("utm_campaign")
+
+  // Extended fields for detailed leads
+  zone            String?  // Phân khu: Haven Bay, Green Bay, Paradise, Grand Island
+  budget          String?  // Tài chính sẵn có
+  propertyType    String?  @map("property_type") // Thấp tầng, nhà phố, biệt thự
+  needsLoan       Boolean? @map("needs_loan") // Vay hay không vay
+  purchaseTimeline String? @map("purchase_timeline") // Thời gian dự kiến mua
+
   createdAt DateTime   @default(now()) @map("created_at")
   updatedAt DateTime   @updatedAt @map("updated_at")
 

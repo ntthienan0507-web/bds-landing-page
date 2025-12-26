@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { MapPin, TrendingUp, Shield, Users } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -126,8 +127,14 @@ export default function HomePage() {
                   href={`/du-an/${project.slug}`}
                   className="group overflow-hidden rounded-xl bg-white shadow-md transition-shadow hover:shadow-xl"
                 >
-                  {/* Placeholder image */}
-                  <div className="aspect-video bg-gradient-to-br from-primary/20 to-primary/40" />
+                  <div className="relative aspect-video">
+                    <Image
+                      src={project.images[0] || "/images/placeholder.jpg"}
+                      alt={project.title}
+                      fill
+                      className="object-cover transition-transform group-hover:scale-105"
+                    />
+                  </div>
 
                   <div className="p-6">
                     <h3 className="mb-2 text-lg font-semibold group-hover:text-primary">
