@@ -13,6 +13,10 @@ export interface ProjectData {
   amenities: string[];
   images: string[];
   template?: "classic" | "modern" | "minimal" | "luxury" | "ocean";
+  // Tracking (optional - set per project in Sanity for flexibility)
+  gaId?: string;
+  fbPixelId?: string;
+  gadsConversionId?: string;
 }
 
 export const projects: ProjectData[] = [

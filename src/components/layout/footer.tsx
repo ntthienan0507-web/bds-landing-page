@@ -1,40 +1,41 @@
+"use client";
+
 import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
-
-const HOTLINE = "0909 123 456";
-const EMAIL = "contact@bds-dautu.vn";
-const ADDRESS = "123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh";
+import { useSiteSettings } from "@/contexts/site-settings-context";
 
 export function Footer() {
+  const { siteName, hotline, email, address } = useSiteSettings();
+
   return (
     <footer className="bg-gray-900 text-gray-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Company Info */}
           <div>
-            <h3 className="mb-4 text-lg font-bold text-white">BĐS Đầu Tư</h3>
+            <h3 className="mb-4 text-lg font-bold text-white">{siteName}</h3>
             <p className="mb-4 text-sm">
               Chuyên tư vấn đầu tư bất động sản. Giúp bạn tìm kiếm cơ hội đầu tư
               sinh lời an toàn.
             </p>
             <div className="flex flex-col gap-2 text-sm">
               <a
-                href={`tel:${HOTLINE.replace(/\s/g, "")}`}
+                href={`tel:${hotline?.replace(/\s/g, "")}`}
                 className="flex items-center gap-2 hover:text-white"
               >
                 <Phone className="h-4 w-4" />
-                {HOTLINE}
+                {hotline}
               </a>
               <a
-                href={`mailto:${EMAIL}`}
+                href={`mailto:${email}`}
                 className="flex items-center gap-2 hover:text-white"
               >
                 <Mail className="h-4 w-4" />
-                {EMAIL}
+                {email}
               </a>
               <span className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 flex-shrink-0" />
-                {ADDRESS}
+                {address}
               </span>
             </div>
           </div>
@@ -108,7 +109,7 @@ export function Footer() {
 
         {/* Copyright */}
         <div className="mt-8 border-t border-gray-700 pt-8 text-center text-sm">
-          <p>© {new Date().getFullYear()} BĐS Đầu Tư. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {siteName}. All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -4,6 +4,7 @@ import { MinimalTemplate } from "./MinimalTemplate";
 import { LuxuryTemplate } from "./LuxuryTemplate";
 import { OceanTemplate } from "./OceanTemplate";
 import { PremiumTemplate } from "./PremiumTemplate";
+import { TrackingScripts } from "@/components/analytics/tracking-scripts";
 import type { Project } from "@/lib/sanity";
 import type { ComponentType } from "react";
 
@@ -35,7 +36,17 @@ export function TemplateRenderer({
 }: TemplateRendererProps) {
   const TemplateComponent = TEMPLATES[template || DEFAULT_TEMPLATE] || TEMPLATES[DEFAULT_TEMPLATE];
 
-  return <TemplateComponent project={project} isAdsPage={isAdsPage} />;
+  return (
+    <>
+      {/* Per-project tracking scripts */}
+      <TrackingScripts
+        gaId={project.gaId}
+        fbPixelId={project.fbPixelId}
+        gadsConversionId={project.gadsConversionId}
+      />
+      <TemplateComponent project={project} isAdsPage={isAdsPage} />
+    </>
+  );
 }
 
 // Export template keys for type safety

@@ -3,12 +3,11 @@
 import { useState, useEffect } from "react";
 import { Phone, ArrowUp, MessageCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const HOTLINE = "0909123456";
-const ZALO_LINK = "https://zalo.me/0909123456";
+import { useSiteSettings } from "@/contexts/site-settings-context";
 
 export function FloatingActions() {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const { hotline, zaloLink } = useSiteSettings();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,28 +41,32 @@ export function FloatingActions() {
       </AnimatePresence>
 
       {/* Zalo */}
-      <motion.a
-        href={ZALO_LINK}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-500 text-white shadow-lg transition-transform hover:scale-110"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        aria-label="Chat Zalo"
-      >
-        <MessageCircle className="h-6 w-6" />
-      </motion.a>
+      {zaloLink && (
+        <motion.a
+          href={zaloLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-500 text-white shadow-lg transition-transform hover:scale-110"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          aria-label="Chat Zalo"
+        >
+          <MessageCircle className="h-6 w-6" />
+        </motion.a>
+      )}
 
       {/* Hotline */}
-      <motion.a
-        href={`tel:${HOTLINE}`}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-lg transition-transform hover:scale-110"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        aria-label="Call hotline"
-      >
-        <Phone className="h-6 w-6" />
-      </motion.a>
+      {hotline && (
+        <motion.a
+          href={`tel:${hotline.replace(/\s/g, "")}`}
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-lg transition-transform hover:scale-110"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          aria-label="Call hotline"
+        >
+          <Phone className="h-6 w-6" />
+        </motion.a>
+      )}
     </div>
   );
 }

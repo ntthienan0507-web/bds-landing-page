@@ -183,6 +183,34 @@ async function migrateLandingPages() {
   }
 }
 
+async function migrateSiteSettings() {
+  console.log("⚙️ Migrating site settings...\n");
+
+  const doc = {
+    _type: "siteSettings",
+    _id: "siteSettings", // Singleton
+    siteName: "BĐS Đầu Tư",
+    hotline: "0909 123 456",
+    email: "contact@bds-dautu.vn",
+    address: "123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh",
+    zaloLink: "https://zalo.me/0909123456",
+    seoTitle: "BĐS Đầu Tư - Căn Hộ & Biệt Thự Cao Cấp TP.HCM",
+    seoDescription: "Chuyên tư vấn mua bán căn hộ, biệt thự cao cấp tại TP.HCM. Dự án từ Vinhomes, Novaland, và các chủ đầu tư uy tín.",
+    socialLinks: {
+      facebook: "https://facebook.com/bdsdautu",
+      youtube: "https://youtube.com/@bdsdautu",
+      tiktok: "https://tiktok.com/@bdsdautu",
+    },
+  };
+
+  try {
+    await client.createOrReplace(doc);
+    console.log("  ✅ Site Settings");
+  } catch (err) {
+    console.error("  ❌ Site Settings:", err);
+  }
+}
+
 async function migrate() {
   const arg = process.argv[2];
 
@@ -195,6 +223,17 @@ async function migrate() {
 
   if (!arg || arg === "landing") {
     await migrateLandingPages();
+    console.log("");
+  }
+
+  if (!arg || arg === "settings") {
+    await migrateSiteSettings();
+    console.log("");
+  }
+
+  // Always migrate settings if running all
+  if (!arg) {
+    await migrateSiteSettings();
     console.log("");
   }
 

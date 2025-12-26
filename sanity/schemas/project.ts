@@ -114,6 +114,30 @@ export const project = defineType({
       initialValue: false,
       description: "Bật nếu đây là landing page cho quảng cáo",
     }),
+    defineField({
+      name: "gaId",
+      title: "Google Analytics ID",
+      type: "string",
+      description: "VD: G-Q6TMDH5SLX (để trống sẽ dùng mặc định)",
+      group: "tracking",
+    }),
+    defineField({
+      name: "fbPixelId",
+      title: "Facebook Pixel ID",
+      type: "string",
+      description: "VD: 123456789 (để trống sẽ dùng mặc định)",
+      group: "tracking",
+    }),
+    defineField({
+      name: "gadsConversionId",
+      title: "Google Ads Conversion ID",
+      type: "string",
+      description: "VD: AW-123456789/abcdefg",
+      group: "tracking",
+    }),
+  ],
+  groups: [
+    { name: "tracking", title: "Tracking & Analytics" },
   ],
   preview: {
     select: {

@@ -94,7 +94,10 @@ export async function getProject(slug: string): Promise<Project | null> {
       content,
       highlights,
       amenities,
-      isAdsPage
+      isAdsPage,
+      gaId,
+      fbPixelId,
+      gadsConversionId
     }
   `,
     { slug }
@@ -166,6 +169,10 @@ export interface Project {
   highlights?: string[];
   amenities?: string[];
   isAdsPage?: boolean;
+  // Tracking
+  gaId?: string;
+  fbPixelId?: string;
+  gadsConversionId?: string;
 }
 
 export interface LandingPage {

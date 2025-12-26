@@ -4,11 +4,11 @@ import Link from "next/link";
 import { Phone, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-
-const HOTLINE = "0909 123 456";
+import { useSiteSettings } from "@/contexts/site-settings-context";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { siteName, hotline } = useSiteSettings();
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
@@ -16,7 +16,7 @@ export function Header() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center">
-            <span className="text-xl font-bold text-primary">BĐS Đầu Tư</span>
+            <span className="text-xl font-bold text-primary">{siteName}</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -50,11 +50,11 @@ export function Header() {
           {/* Hotline + CTA */}
           <div className="hidden md:flex md:items-center md:gap-4">
             <a
-              href={`tel:${HOTLINE.replace(/\s/g, "")}`}
+              href={`tel:${hotline?.replace(/\s/g, "")}`}
               className="flex items-center gap-2 text-sm font-medium text-primary"
             >
               <Phone className="h-4 w-4" />
-              {HOTLINE}
+              {hotline}
             </a>
             <Button size="sm">Nhận tư vấn</Button>
           </div>
@@ -107,11 +107,11 @@ export function Header() {
                 Liên hệ
               </Link>
               <a
-                href={`tel:${HOTLINE.replace(/\s/g, "")}`}
+                href={`tel:${hotline?.replace(/\s/g, "")}`}
                 className="flex items-center gap-2 text-sm font-medium text-primary"
               >
                 <Phone className="h-4 w-4" />
-                {HOTLINE}
+                {hotline}
               </a>
               <Button className="w-full">Nhận tư vấn</Button>
             </nav>

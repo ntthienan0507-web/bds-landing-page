@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import { GoogleAnalytics } from "@/components/tracking/google-analytics";
 import { MetaPixel } from "@/components/tracking/meta-pixel";
+import { SiteSettingsProvider } from "@/contexts/site-settings-context";
+import { getSiteSettings } from "@/lib/sanity";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -36,11 +38,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Fetch site settings from Sanity (with fallback if not configured)
+  let settings = null;
+  try {
+    settings = await getSiteSettings();
+  } catch {
+    // Sanity not configured, will use defaults
+  }
+
   return (
     <html lang="vi">
       <head>
@@ -48,7 +58,9 @@ export default function RootLayout({
         <MetaPixel />
       </head>
       <body className={`${beVietnamPro.variable} font-sans antialiased`}>
-        {children}
+        <SiteSettingsProvider settings={settings}>
+          {children}
+        </SiteSettingsProvider>
       </body>
     </html>
   );

@@ -50,6 +50,10 @@ function convertStaticToSanity(staticProject: ReturnType<typeof getProjectBySlug
     highlights: staticProject.highlights,
     amenities: staticProject.amenities,
     isAdsPage: true,
+    // Tracking - from static data or fallback to env
+    gaId: staticProject.gaId,
+    fbPixelId: staticProject.fbPixelId,
+    gadsConversionId: staticProject.gadsConversionId,
   };
 }
 
