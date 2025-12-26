@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum LeadSource {
+  SEO
+  ADS
+  ZALO
+  HOTLINE
+  OTHER
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  INTERESTED
+  NOT_INTERESTED
+  CLOSED
+}
+
+model Lead {
+  id        String     @id @default(cuid())
+  name      String
+  phone     String
+  email     String?
+  project   String
+  source    LeadSource @default(OTHER)
+  status    LeadStatus @default(NEW)
+  notes     String?
+  utmSource String?    @map("utm_source")
+  utmMedium String?    @map("utm_medium")
+  utmCampaign String?  @map("utm_campaign")
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  @@map("leads")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  location    String
+  price       String
+  priceFrom   Int?     @map("price_from")
+  priceTo     Int?     @map("price_to")
+  investor    String?
+  legal       String?
+  description String?
+  content     String?  @db.Text
+  images      String[] @default([])
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("projects")
+}
