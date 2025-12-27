@@ -16,7 +16,8 @@ import {
   ChevronRight,
   X,
 } from "lucide-react";
-import { LeadForm } from "@/components/forms/lead-form";
+import { SmartLeadForm } from "@/components/forms/smart-lead-form";
+import { useSiteSettings } from "@/contexts/site-settings-context";
 import type { Project } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanity";
 
@@ -28,6 +29,7 @@ interface LuxuryTemplateProps {
 export function LuxuryTemplate({ project, isAdsPage }: LuxuryTemplateProps) {
   const [currentImage, setCurrentImage] = useState(0);
   const [showForm, setShowForm] = useState(false);
+  const { hotline } = useSiteSettings();
 
   const images = project.gallery?.length
     ? project.gallery
@@ -125,7 +127,7 @@ export function LuxuryTemplate({ project, isAdsPage }: LuxuryTemplateProps) {
                   </span>
                 </button>
                 <a
-                  href="tel:0909123456"
+                  href={`tel:${hotline?.replace(/\s/g, "")}`}
                   className="group px-10 py-4 border border-amber-500/30 hover:border-amber-500 transition-colors duration-500 flex items-center gap-3"
                 >
                   <Phone className="w-4 h-4 text-amber-500" />
@@ -399,10 +401,13 @@ export function LuxuryTemplate({ project, isAdsPage }: LuxuryTemplateProps) {
                 </p>
               </div>
 
-              <LeadForm
+              <SmartLeadForm
                 projectName={project.title}
                 source={isAdsPage ? "ADS" : "SEO"}
                 variant="dark"
+                useCustomForm={project.useCustomForm}
+                customFields={project.customFields}
+                submitButtonText={project.submitButtonText}
               />
             </motion.div>
           </motion.div>

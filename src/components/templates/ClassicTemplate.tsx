@@ -13,7 +13,8 @@ import {
   ChevronRight,
   X,
 } from "lucide-react";
-import { LeadForm } from "@/components/forms/lead-form";
+import { SmartLeadForm } from "@/components/forms/smart-lead-form";
+import { useSiteSettings } from "@/contexts/site-settings-context";
 import type { Project } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanity";
 
@@ -25,6 +26,7 @@ interface ClassicTemplateProps {
 export function ClassicTemplate({ project, isAdsPage }: ClassicTemplateProps) {
   const [currentImage, setCurrentImage] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const { hotline } = useSiteSettings();
 
   const images = project.gallery?.length
     ? project.gallery
@@ -110,9 +112,12 @@ export function ClassicTemplate({ project, isAdsPage }: ClassicTemplateProps) {
               <p className="text-gray-600 text-sm text-center mb-6">
                 Nhận bảng giá và chính sách ưu đãi mới nhất
               </p>
-              <LeadForm
+              <SmartLeadForm
                 projectName={project.title}
                 source={isAdsPage ? "ADS" : "SEO"}
+                useCustomForm={project.useCustomForm}
+                customFields={project.customFields}
+                submitButtonText={project.submitButtonText}
               />
             </motion.div>
           </div>
@@ -232,11 +237,11 @@ export function ClassicTemplate({ project, isAdsPage }: ClassicTemplateProps) {
             chuyên viên
           </p>
           <a
-            href="tel:0909123456"
+            href={`tel:${hotline?.replace(/\s/g, "")}`}
             className="inline-flex items-center gap-2 bg-blue-600 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-blue-700 transition shadow-lg"
           >
             <Phone className="w-5 h-5" />
-            Gọi ngay: 0909 123 456
+            Gọi ngay: {hotline}
           </a>
         </div>
       </section>

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, Flex, Text, Button, Spinner } from "@sanity/ui";
-import { RefreshCwIcon, ExternalLinkIcon } from "lucide-react";
+import { ResetIcon, LaunchIcon } from "@sanity/icons";
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -63,14 +63,14 @@ export function PreviewPane(props: PreviewPaneProps) {
       <Card padding={2} borderBottom>
         <Flex align="center" gap={2}>
           <Button
-            icon={RefreshCwIcon}
+            icon={ResetIcon}
             mode="ghost"
             onClick={() => setKey((k) => k + 1)}
             text="Refresh"
             fontSize={1}
           />
           <Button
-            icon={ExternalLinkIcon}
+            icon={LaunchIcon}
             mode="ghost"
             as="a"
             href={previewUrl}

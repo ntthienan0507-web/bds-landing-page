@@ -13,7 +13,8 @@ import {
   ArrowUpRight,
   ChevronDown,
 } from "lucide-react";
-import { LeadForm } from "@/components/forms/lead-form";
+import { SmartLeadForm } from "@/components/forms/smart-lead-form";
+import { useSiteSettings } from "@/contexts/site-settings-context";
 import type { Project } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanity";
 
@@ -24,6 +25,7 @@ interface MinimalTemplateProps {
 
 export function MinimalTemplate({ project, isAdsPage }: MinimalTemplateProps) {
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
+  const { hotline } = useSiteSettings();
 
   const images = project.gallery?.length
     ? project.gallery
@@ -44,10 +46,10 @@ export function MinimalTemplate({ project, isAdsPage }: MinimalTemplateProps) {
           <div className="container mx-auto px-4 py-4 flex justify-between items-center">
             <span className="text-sm text-gray-500">Premium Real Estate</span>
             <a
-              href="tel:0909123456"
+              href={`tel:${hotline?.replace(/\s/g, "")}`}
               className="text-sm font-medium hover:text-gray-600"
             >
-              0909 123 456
+              {hotline}
             </a>
           </div>
         </div>
@@ -111,7 +113,7 @@ export function MinimalTemplate({ project, isAdsPage }: MinimalTemplateProps) {
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
                 <a
-                  href="tel:0909123456"
+                  href={`tel:${hotline?.replace(/\s/g, "")}`}
                   className="border border-gray-200 px-8 py-4 text-sm uppercase tracking-wider font-medium hover:bg-gray-50 transition flex items-center gap-2"
                 >
                   <Phone className="w-4 h-4" />
@@ -326,10 +328,10 @@ export function MinimalTemplate({ project, isAdsPage }: MinimalTemplateProps) {
                   <div className="flex items-center gap-4">
                     <Phone className="w-5 h-5 text-gray-500" />
                     <a
-                      href="tel:0909123456"
+                      href={`tel:${hotline?.replace(/\s/g, "")}`}
                       className="text-white hover:text-gray-300"
                     >
-                      0909 123 456
+                      {hotline}
                     </a>
                   </div>
                   <div className="flex items-center gap-4">
@@ -352,10 +354,13 @@ export function MinimalTemplate({ project, isAdsPage }: MinimalTemplateProps) {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <LeadForm
+              <SmartLeadForm
                 projectName={project.title}
                 source={isAdsPage ? "ADS" : "SEO"}
                 variant="minimal"
+                useCustomForm={project.useCustomForm}
+                customFields={project.customFields}
+                submitButtonText={project.submitButtonText}
               />
             </motion.div>
           </div>

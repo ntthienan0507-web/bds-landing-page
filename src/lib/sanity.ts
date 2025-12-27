@@ -97,7 +97,12 @@ export async function getProject(slug: string): Promise<Project | null> {
       isAdsPage,
       gaId,
       fbPixelId,
-      gadsConversionId
+      gadsConversionId,
+      useCustomForm,
+      customFields,
+      formTitle,
+      formDescription,
+      submitButtonText
     }
   `,
     { slug }
@@ -151,11 +156,21 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
 }
 
 // Types
+export interface FormField {
+  name: string;
+  label: string;
+  type: "text" | "email" | "tel" | "number" | "textarea" | "select" | "radio" | "checkbox";
+  placeholder?: string;
+  required?: boolean;
+  options?: string[];
+  width?: "full" | "half";
+}
+
 export interface Project {
   _id: string;
   title: string;
   slug: string;
-  template: "classic" | "modern" | "minimal" | "luxury" | "ocean";
+  template: "classic" | "modern" | "minimal" | "luxury" | "ocean" | "premium";
   mainImage?: SanityImageSource;
   gallery?: SanityImageSource[];
   location?: string;
@@ -173,6 +188,12 @@ export interface Project {
   gaId?: string;
   fbPixelId?: string;
   gadsConversionId?: string;
+  // Form configuration
+  useCustomForm?: boolean;
+  customFields?: FormField[];
+  formTitle?: string;
+  formDescription?: string;
+  submitButtonText?: string;
 }
 
 export interface LandingPage {

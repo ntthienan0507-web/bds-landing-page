@@ -19,7 +19,8 @@ import {
   X,
   Calendar,
 } from "lucide-react";
-import { ExtendedLeadForm } from "@/components/forms/extended-lead-form";
+import { SmartLeadForm } from "@/components/forms/smart-lead-form";
+import { useSiteSettings } from "@/contexts/site-settings-context";
 import type { Project } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanity";
 
@@ -31,6 +32,7 @@ interface OceanTemplateProps {
 export function OceanTemplate({ project, isAdsPage }: OceanTemplateProps) {
   const [currentImage, setCurrentImage] = useState(0);
   const [showForm, setShowForm] = useState(false);
+  const { hotline } = useSiteSettings();
 
   const images = project.gallery?.length
     ? project.gallery
@@ -165,11 +167,11 @@ export function OceanTemplate({ project, isAdsPage }: OceanTemplateProps) {
                   </span>
                 </button>
                 <a
-                  href="tel:0909123456"
+                  href={`tel:${hotline?.replace(/\s/g, "")}`}
                   className="px-8 py-4 border border-cyan-500/50 rounded-full hover:bg-cyan-500/10 transition-colors flex items-center gap-2"
                 >
                   <Phone className="w-5 h-5 text-cyan-400" />
-                  <span>Hotline: 0909 123 456</span>
+                  <span>Hotline: {hotline}</span>
                 </a>
               </div>
             </motion.div>
@@ -463,12 +465,13 @@ export function OceanTemplate({ project, isAdsPage }: OceanTemplateProps) {
                 </p>
               </div>
 
-              <ExtendedLeadForm
+              <SmartLeadForm
                 projectName={project.title}
                 source={isAdsPage ? "ADS" : "SEO"}
-                zones={["Haven Bay", "Green Bay", "Paradise", "Grand Island"]}
-                budgetOptions={["8 - 15 tỷ", "15 - 25 tỷ", "25 - 35 tỷ", "Trên 35 tỷ"]}
-                propertyTypes={["Căn hộ cao tầng", "Nhà phố", "Biệt thự đơn lập", "Shophouse"]}
+                variant="dark"
+                useCustomForm={project.useCustomForm}
+                customFields={project.customFields}
+                submitButtonText={project.submitButtonText}
               />
             </motion.div>
           </motion.div>

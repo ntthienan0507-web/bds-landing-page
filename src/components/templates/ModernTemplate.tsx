@@ -13,7 +13,8 @@ import {
   Play,
   X,
 } from "lucide-react";
-import { LeadForm } from "@/components/forms/lead-form";
+import { SmartLeadForm } from "@/components/forms/smart-lead-form";
+import { useSiteSettings } from "@/contexts/site-settings-context";
 import type { Project } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanity";
 
@@ -25,6 +26,7 @@ interface ModernTemplateProps {
 export function ModernTemplate({ project, isAdsPage }: ModernTemplateProps) {
   const [activeImage, setActiveImage] = useState(0);
   const [showForm, setShowForm] = useState(false);
+  const { hotline } = useSiteSettings();
 
   const images = project.gallery?.length
     ? project.gallery
@@ -108,11 +110,11 @@ export function ModernTemplate({ project, isAdsPage }: ModernTemplateProps) {
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
                 <a
-                  href="tel:0909123456"
+                  href={`tel:${hotline?.replace(/\s/g, "")}`}
                   className="border border-white/20 text-white px-8 py-4 rounded font-bold text-lg hover:bg-white/10 transition flex items-center gap-2"
                 >
                   <Phone className="w-5 h-5" />
-                  0909 123 456
+                  {hotline}
                 </a>
               </div>
             </motion.div>
@@ -126,11 +128,10 @@ export function ModernTemplate({ project, isAdsPage }: ModernTemplateProps) {
               <button
                 key={idx}
                 onClick={() => setActiveImage(idx)}
-                className={`w-12 h-1 rounded-full transition-all ${
-                  idx === activeImage
-                    ? "bg-amber-500 w-16"
-                    : "bg-white/30 hover:bg-white/50"
-                }`}
+                className={`w-12 h-1 rounded-full transition-all ${idx === activeImage
+                  ? "bg-amber-500 w-16"
+                  : "bg-white/30 hover:bg-white/50"
+                  }`}
               />
             ))}
           </div>
@@ -160,11 +161,10 @@ export function ModernTemplate({ project, isAdsPage }: ModernTemplateProps) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
-                  className={`p-6 rounded-2xl ${
-                    item.highlight
-                      ? "bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/30"
-                      : "bg-gray-800/50 border border-gray-700/50"
-                  }`}
+                  className={`p-6 rounded-2xl ${item.highlight
+                    ? "bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/30"
+                    : "bg-gray-800/50 border border-gray-700/50"
+                    }`}
                 >
                   <item.icon
                     className={`w-8 h-8 mb-4 ${item.highlight ? "text-amber-500" : "text-gray-400"}`}
@@ -201,9 +201,8 @@ export function ModernTemplate({ project, isAdsPage }: ModernTemplateProps) {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
-                  className={`relative overflow-hidden rounded-xl group cursor-pointer ${
-                    idx === 0 ? "col-span-2 row-span-2" : ""
-                  }`}
+                  className={`relative overflow-hidden rounded-xl group cursor-pointer ${idx === 0 ? "col-span-2 row-span-2" : ""
+                    }`}
                   onClick={() => setActiveImage(idx)}
                 >
                   <div
@@ -343,10 +342,13 @@ export function ModernTemplate({ project, isAdsPage }: ModernTemplateProps) {
                   <X className="w-6 h-6" />
                 </button>
               </div>
-              <LeadForm
+              <SmartLeadForm
                 projectName={project.title}
                 source={isAdsPage ? "ADS" : "SEO"}
                 variant="dark"
+                useCustomForm={project.useCustomForm}
+                customFields={project.customFields}
+                submitButtonText={project.submitButtonText}
               />
             </motion.div>
           </motion.div>

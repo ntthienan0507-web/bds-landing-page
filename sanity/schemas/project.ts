@@ -135,9 +135,48 @@ export const project = defineType({
       description: "VD: AW-123456789/abcdefg",
       group: "tracking",
     }),
+    // Form configuration
+    defineField({
+      name: "useCustomForm",
+      title: "Dùng form tùy chỉnh",
+      type: "boolean",
+      initialValue: false,
+      description: "Bật để sử dụng form fields tùy chỉnh thay vì form mặc định",
+      group: "form",
+    }),
+    defineField({
+      name: "customFields",
+      title: "Form Fields tùy chỉnh",
+      type: "array",
+      of: [{ type: "formField" }],
+      group: "form",
+      hidden: ({ parent }) => !parent?.useCustomForm,
+      description: "Kéo thả để sắp xếp thứ tự các fields",
+    }),
+    defineField({
+      name: "formTitle",
+      title: "Tiêu đề form",
+      type: "string",
+      group: "form",
+      initialValue: "Đăng ký nhận thông tin",
+    }),
+    defineField({
+      name: "formDescription",
+      title: "Mô tả form",
+      type: "string",
+      group: "form",
+    }),
+    defineField({
+      name: "submitButtonText",
+      title: "Text nút gửi",
+      type: "string",
+      group: "form",
+      initialValue: "Nhận tư vấn miễn phí",
+    }),
   ],
   groups: [
     { name: "tracking", title: "Tracking & Analytics" },
+    { name: "form", title: "Cấu hình Form" },
   ],
   preview: {
     select: {

@@ -12,31 +12,47 @@ const beVietnamPro = Be_Vietnam_Pro({
   weight: ["400", "500", "600", "700"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "Bất Động Sản - Đầu Tư Sinh Lời An Toàn",
-    template: "%s | BĐS Đầu Tư",
-  },
-  description:
-    "Tìm kiếm căn hộ, chung cư, đất nền với giá tốt nhất. Tư vấn đầu tư bất động sản chuyên nghiệp.",
-  keywords: [
-    "bất động sản",
-    "chung cư",
-    "căn hộ",
-    "đầu tư",
-    "mua bán nhà đất",
-  ],
-  authors: [{ name: "BĐS Đầu Tư" }],
-  openGraph: {
-    type: "website",
-    locale: "vi_VN",
-    siteName: "BĐS Đầu Tư",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+// Default metadata values - will be overridden by generateMetadata when Sanity is available
+const DEFAULT_SITE_NAME = "BĐS Đầu Tư";
+const DEFAULT_DESCRIPTION = "Tìm kiếm căn hộ, chung cư, đất nền với giá tốt nhất. Tư vấn đầu tư bất động sản chuyên nghiệp.";
+
+export async function generateMetadata(): Promise<Metadata> {
+  let siteName = DEFAULT_SITE_NAME;
+  let description = DEFAULT_DESCRIPTION;
+
+  try {
+    const settings = await getSiteSettings();
+    if (settings?.siteName) siteName = settings.siteName;
+    if (settings?.seoDescription) description = settings.seoDescription;
+  } catch {
+    // Sanity not configured, use defaults
+  }
+
+  return {
+    title: {
+      default: `${siteName} - Đầu Tư Sinh Lời An Toàn`,
+      template: `%s | ${siteName}`,
+    },
+    description,
+    keywords: [
+      "bất động sản",
+      "chung cư",
+      "căn hộ",
+      "đầu tư",
+      "mua bán nhà đất",
+    ],
+    authors: [{ name: siteName }],
+    openGraph: {
+      type: "website",
+      locale: "vi_VN",
+      siteName,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
 
 export default async function RootLayout({
   children,
